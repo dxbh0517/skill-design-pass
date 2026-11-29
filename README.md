@@ -1,5 +1,7 @@
 # design-pass
 
+[![skills.sh](https://skills.sh/b/dxbh0517/skill-design-pass)](https://skills.sh/dxbh0517/skill-design-pass)
+
 One entry point for making an existing page, component, or whole app look
 and feel better. You say "design pass" or "make it less generic"; the agent
 picks the right one or two design skills you have installed for the surface
