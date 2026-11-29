@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Do a design pass on the pricing page",
+    "Improve the design of the dashboard, it feels lackluster",
+    "Make the landing page look less generic, it screams AI slop",
+    "Use the taste skill on our marketing site",
+    "Apple design this onboarding flow",
+    "Polish the UI across the whole app and run a taste council at the end",
+    "Use impeccable and emil-design-eng together on the settings screen",
+    "The app looks cluttered and dated, can you redesign it within our existing components?",
+    "Get a few models to score the new homepage design and fix what they find",
+    "Make the charts page feel more premium without changing the data"
+  ],
+  "should_not_trigger": [
+    "The table overflows horizontally on iPhone, fix it",
+    "Check that every feature in the app actually works",
+    "Review this PR for bugs",
+    "What's it called when a popover bounces in?",
+    "Add a fade-in animation to this one button",
+    "Write the API endpoint for saving user settings",
+    "Run the council on this migration plan",
+    "Generate an Instagram carousel for our launch",
+    "Ship this branch and merge it",
+    "Build a brand-new marketing site from scratch with Hallmark"
+  ]
+}
