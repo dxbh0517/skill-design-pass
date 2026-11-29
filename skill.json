@@ -1,0 +1,11 @@
+{
+  "name": "design-pass",
+  "title": "Design Pass",
+  "tagline": "Picks the right design skills for a page, redesigns inside your system, proves it with screenshots.",
+  "category": "design",
+  "version": "1.0.0",
+  "harnesses": ["claude-code", "codex", "cursor", "t3-code"],
+  "requires": ["python3>=3.8", "a browser: T3 preview or Playwright (npx playwright)"],
+  "works_with": ["responsive-qa", "council", "feature-audit"],
+  "triggers": ["design pass", "improve the design", "make it look less generic", "polish the UI", "taste council", "apple design this"]
+}
