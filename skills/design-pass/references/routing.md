@@ -8,24 +8,32 @@ This file is the single source of truth: `scripts/route.py` parses the
 routing table and the install table below. Keep their shape: one row per
 surface, skill names in backticks, keywords comma-separated.
 
+Keywords come in two kinds. A plain keyword is a **surface** word: what is
+being designed (dashboard, form, landing page, chart, sheet, transition).
+A keyword prefixed with `~` is a **taste** word: how it should feel or what
+is wrong with it (generic, slop, polish, cleaner, premium). A row's score is
+its surface hits first, taste hits only break ties, and an earlier row wins
+a remaining tie. So "make the dashboard look less generic" routes to Product
+UI (dashboard), while "looks generic" alone still routes to Marketing.
+
 ## Routing table
 
 | Surface | Keywords | Primary | Good secondary |
 | --- | --- | --- | --- |
-| Marketing / landing page | landing, marketing, hero, homepage, home page, generic, ai slop, slop, taste, portfolio, premium, expensive | `design-taste-frontend` → `high-end-visual-design` → `impeccable` | `animate` (one hero moment) |
+| Marketing / landing page | landing, marketing, hero, homepage, home page, ~generic, ~ai slop, ~slop, ~taste, portfolio, ~premium, ~expensive, ~lackluster | `design-taste-frontend` → `high-end-visual-design` → `impeccable` | `animate` (one hero moment) |
 | Redesign of an existing site | redesign, revamp, refresh, modernize, overhaul, upgrade the site | `redesign-existing-projects` → `impeccable` | `design-taste-frontend` |
-| Product UI | dashboard, settings, form, forms, list, table view, modal, admin, app ui, product ui, cluttered, sidebar | `impeccable` → `ui-ux-pro-max` | `emil-design-eng` (polish) |
+| Product UI | dashboard, settings, form, forms, list, table view, modal, admin, app ui, product ui, ~cluttered, ~cleaner, sidebar | `impeccable` → `ui-ux-pro-max` | `emil-design-eng` (polish) |
 | Apple-like, native feel | apple, ios, native feel, sheet, sheets, gesture, gestures, spring, springs, materials, glass | `apple-design` | `emil-design-eng` |
-| Small-detail polish | polish, button, buttons, input, inputs, toast, toasts, empty state, empty states, micro, details | `emil-design-eng` | `impeccable` |
+| Small-detail polish | ~polish, button, buttons, input, inputs, toast, toasts, empty state, empty states, ~micro, ~details | `emil-design-eng` | `impeccable` |
 | Motion: new | animate, animation, add motion, transition, transitions, page transition, scroll story, hover effect | `animate` | `apple-design` |
 | Motion: critique | lackluster animation, animation for the sake of it, review animation, review the animation, janky, too much motion | `review-animations` | `animate` |
 | Motion: whole codebase | improve animations, all animations, animations across, every animation, motion audit | `improve-animations` | `review-animations` |
 | Charts, KPIs, numbers | chart, charts, graph, kpi, kpis, metrics, numbers, data viz, dataviz, visualization, stat tile | `dataviz` → `ui-ux-pro-max` | `impeccable` |
-| Mobile app (React Native / Expo) | react native, expo, reanimated, mobile app, native app | `animate-expo` | `apple-design` |
+| Mobile app (React Native / Expo) | react native, expo, expo app, reanimated, mobile app, native app | `animate-expo` | `apple-design` |
 | Minimalist style | minimalist, minimal, editorial, monochrome, bento, calm | `minimalist-ui` | `impeccable` |
 | Brutalist style | brutalist, brutalism, industrial, terminal, swiss, raw | `industrial-brutalist-ui` | `impeccable` |
 | Google Stitch / DESIGN.md | stitch, google stitch, design.md, design system file | `stitch-design-taste` | `impeccable` |
-| Layout bug, not taste | overflow, overflowing, cut off, clipped, not fully visible, horizontal scroll, broken on mobile | `responsive-qa` | — |
+| Layout bug, not taste | overflow, overflows, overflowing, cut off, clipped, not fully visible, horizontal scroll, broken on mobile | `responsive-qa` | — |
 
 ## Signals in the request
 

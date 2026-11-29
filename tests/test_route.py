@@ -107,6 +107,36 @@ class RouteTests(unittest.TestCase):
         r = route.route("drawer", ROUTING, [self.a])
         self.assertIsNone(r["surface"])
 
+    def surface(self, q):
+        return route.route(q, ROUTING, [self.a])
+
+    def test_surface_word_beats_taste_word(self):
+        r = self.surface("make the dashboard look less generic")
+        self.assertEqual(r["surface"], "Product UI")
+        self.assertEqual(r["chain"][0]["name"], "impeccable")
+
+    def test_landing_generic_is_marketing(self):
+        self.assertEqual(self.surface("the landing page looks generic")["surface"], "Marketing / landing page")
+
+    def test_taste_only_is_marketing(self):
+        self.assertEqual(self.surface("looks generic")["surface"], "Marketing / landing page")
+
+    def test_polish_settings_form_is_product_ui(self):
+        # routing.md: "polish" is a taste word; settings and form are surface words
+        self.assertEqual(self.surface("polish the settings form")["surface"], "Product UI")
+
+    def test_page_transition_is_motion_new(self):
+        self.assertEqual(self.surface("add a page transition")["surface"], "Motion: new")
+
+    def test_overflows_is_layout_bug(self):
+        self.assertEqual(self.surface("it overflows on mobile")["surface"], "Layout bug, not taste")
+
+    def test_blank_line_inside_table_is_skipped(self):
+        md = ("| Surface | Keywords | Primary | Good secondary |\n| --- | --- | --- | --- |\n"
+              "| A | alpha | `a` | — |\n\n| B | beta | `b` | — |\n")
+        routes, _ = route.parse_routing(md)
+        self.assertEqual([r["surface"] for r in routes], ["A", "B"])
+
     def test_cli_json(self):
         make_skills(self.a, ["emil-design-eng"])
         buf = io.StringIO()

@@ -5,6 +5,11 @@ Reads the routing and install tables from ../references/routing.md (the one
 source of truth), matches the request text against each row's keywords, and
 reports which picks are installed.
 
+Scoring: keywords prefixed with `~` in routing.md are taste words (generic,
+slop, polish...); the rest are surface words (dashboard, form, landing...).
+The best row has the most surface hits; taste hits break ties; the earlier
+row wins a remaining tie. A blank line inside a table is skipped.
+
 Usage:
   route.py "make the landing page look less generic"
   route.py --json "polish the settings form"
@@ -30,6 +35,8 @@ def _rows(lines, header_first_cell):
     inside = False
     for line in lines:
         s = line.strip()
+        if not s:
+            continue  # blank lines inside a table are tolerated
         if not s.startswith("|"):
             if inside:
                 return
@@ -54,7 +61,8 @@ def parse_routing(text):
         surface, keywords, primary, secondary = cells[:4]
         routes.append({
             "surface": surface,
-            "keywords": [k.strip().lower() for k in keywords.split(",") if k.strip()],
+            "keywords": [k.strip().lstrip("~").strip().lower() for k in keywords.split(",") if k.strip()],
+            "taste": {k.strip().lstrip("~").strip().lower() for k in keywords.split(",") if k.strip().startswith("~")},
             "primary": TICKED.findall(primary),
             "secondary": TICKED.findall(secondary),
         })
@@ -79,11 +87,15 @@ def _contains(text, phrase):
 def match(routes, request):
     """Return (best_route, matched_keywords) or (None, [])."""
     text = request.lower()
-    best, best_hits = None, []
+    best, best_hits, best_score = None, [], (0, 0)
     for route in routes:
         hits = [k for k in route["keywords"] if _contains(text, k)]
-        if len(hits) > len(best_hits):
-            best, best_hits = route, hits
+        taste = route.get("taste", set())
+        surface = [k for k in hits if k not in taste]
+        score = (len(surface), len(hits) - len(surface))
+        if score > best_score:
+            best, best_score = route, score
+            best_hits = surface + [k for k in hits if k in taste]
     return best, best_hits
 
 

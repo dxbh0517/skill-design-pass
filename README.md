@@ -45,7 +45,7 @@ router reads that table and tells you what is installed:
 
 ```sh
 python3 skills/design-pass/scripts/route.py "the landing page looks like AI slop"
-# surface: Marketing / landing page (matched: landing, slop)
+# surface: Marketing / landing page (matched: landing, ai slop, slop)
 # primary: design-taste-frontend: installed (~/.agents/skills)
 #   alt high-end-visual-design: not installed -> npx skills add Leonxlnx/taste-skill@high-end-visual-design
 # secondary: animate: installed (~/.agents/skills)
